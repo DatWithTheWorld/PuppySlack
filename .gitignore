@@ -1,0 +1,75 @@
+# ========== Python / Flask ==========
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+env/
+ENV/
+.venv/
+
+# Flask instance folder (for config)
+instance/
+*.sqlite3
+
+# Flask cache / log / temp files
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.db-journal
+
+# Pytest and coverage
+htmlcov/
+.tox/
+.nox/
+.coverage
+.cache/
+.pytest_cache/
+nosetests.xml
+coverage.xml
+
+# VSCode Python settings
+.vscode/
+
+# ========== React ==========
+# Node modules
+frontend/node_modules/
+
+# Build output
+frontend/build/
+
+# Logs
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+
+# Local env files
+frontend/.env
+.env
+
+# ========== System / Editor ==========
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.bak
+
+# ========== General ==========
+# Python compiled files (global)
+*.pyc
+*.pyo
+
+# MacOS and Linux hidden files
+._*
+
+# IDEs
+.idea/
+*.code-workspace
+
+# Optional: remove `.env` from backend as well if you use it there
+backend/.env
