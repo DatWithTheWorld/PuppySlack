@@ -1,123 +1,168 @@
-<p align="center">
-  <a href="" rel="noopener">
- <img src="https://i.imgur.com/AZ2iWek.png" alt="Project logo"></a>
-</p>
-<h3 align="center">Project Title</h3>
+# Chat App
 
-<div align="center">
+A real-time chat and video call application built with Flask, SocketIO, Redis, and React (JSX). Users can join with a username, view online users, chat, make video calls, and upload files.
 
-[![Hackathon](https://img.shields.io/badge/hackathon-name-orange.svg)](http://hackathon.url.com)
-[![Status](https://img.shields.io/badge/status-active-success.svg)]()
-[![GitHub Issues](https://img.shields.io/github/issues/kylelobo/The-Documentation-Compendium.svg)](https://github.com/kylelobo/The-Documentation-Compendium/issues)
-[![GitHub Pull Requests](https://img.shields.io/github/issues-pr/kylelobo/The-Documentation-Compendium.svg)](https://github.com/kylelobo/The-Documentation-Compendium/pulls)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
+## Features
+- **Real-time Chat**: Send/receive messages instantly, stored in Redis.
+- **Video Call**: WebRTC-based video calls showing local and remote video streams.
+- **File Upload**: Upload files to `backend/static/uploads`.
+- **Online Users**: Displays online users, updated when users join/disconnect.
+- **Error Handling**: Fixes issues like premature UI transitions, 400 BAD REQUEST, and WebRTC `InvalidStateError`.
 
-</div>
-
----
-
-<p align="center"> Few lines describing your project.
-    <br> 
-</p>
-
-## 📝 Table of Contents
-
-- [Problem Statement](#problem_statement)
-- [Idea / Solution](#idea)
-- [Dependencies / Limitations](#limitations)
-- [Future Scope](#future_scope)
-- [Setting up a local environment](#getting_started)
-- [Usage](#usage)
-- [Technology Stack](#tech_stack)
-- [Contributing](../CONTRIBUTING.md)
-- [Authors](#authors)
-- [Acknowledgments](#acknowledgments)
-
-## 🧐 Problem Statement <a name = "problem_statement"></a>
-
-It is useful to design and follow a specific format when writing a problem statement. While there are several options
-for doing this, the following is a simple and straightforward template often used in Business Analysis to maintain
-focus on defining the problem.
-
-- IDEAL: This section is used to describe the desired or “to be” state of the process or product. At large, this section
-  should illustrate what the expected environment would look like once the solution is implemented.
-- REALITY: This section is used to describe the current or “as is” state of the process or product.
-- CONSEQUENCES: This section is used to describe the impacts on the business if the problem is not fixed or improved upon.
-  This includes costs associated with loss of money, time, productivity, competitive advantage, and so forth.
-
-Following this format will result in a workable document that can be used to understand the problem and elicit
-requirements that will lead to a winning solution.
-
-## 💡 Idea / Solution <a name = "idea"></a>
-
-This section is used to describe potential solutions.
-
-Once the ideal, reality, and consequences sections have been
-completed, and understood, it becomes easier to provide a solution for solving the problem.
-
-## ⛓️ Dependencies / Limitations <a name = "limitations"></a>
-
-- What are the dependencies of your project?
-- Describe each limitation in detailed but concise terms
-- Explain why each limitation exists
-- Provide the reasons why each limitation could not be overcome using the method(s) chosen to acquire.
-- Assess the impact of each limitation in relation to the overall findings and conclusions of your project, and if
-  appropriate, describe how these limitations could point to the need for further research.
-
-## 🚀 Future Scope <a name = "future_scope"></a>
-
-Write about what you could not develop during the course of the Hackathon; and about what your project can achieve
-in the future.
-
-## 🏁 Getting Started <a name = "getting_started"></a>
-
-These instructions will get you a copy of the project up and running on your local machine for development
-and testing purposes. See [deployment](#deployment) for notes on how to deploy the project on a live system.
-
-### Prerequisites
-
-What things you need to install the software and how to install them.
-
+## Project Structure
 ```
-Give examples
+chat-app/
+├── backend/
+│   ├── app.py                  # Flask backend with SocketIO and Redis
+│   ├── requirements.txt        # Python dependencies
+│   └── static/
+│       └── uploads/            # Directory for uploaded files
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Chat.js         # Chat component
+│   │   │   ├── VideoCall.js    # Video call component (WebRTC)
+│   │   │   └── FileUpload.js   # File upload component
+│   │   ├── App.js              # Main React component
+│   │   ├── App.css             # Styles
+│   │   └── index.js            # React entry point
+│   ├── .env                    # Environment variables
+│   └── package.json            # Node.js dependencies
+└── README.md                   # This file
 ```
 
-### Installing
+## Prerequisites
+- Python 3.8+
+- Node.js 14+
+- Redis
+- Web browser (Chrome, Edge, or Firefox for WebRTC)
 
-A step by step series of examples that tell you how to get a development env running.
+## Installation
 
-Say what the step will be
-
-```
-Give the example
-```
-
-And repeat
-
-```
-until finished
+### 1. Clone Repository
+```bash
+git clone <repository-url>
+cd chat-app
 ```
 
-## 🎈 Usage <a name="usage"></a>
+### 2. Set Up Redis
+- Download Redis for Windows from [GitHub](https://github.com/microsoftarchive/redis/releases).
+- Extract to `C:\Redis`.
+- Run Redis:
+  ```cmd
+  cd C:\Redis
+  redis-server.exe
+  ```
 
-Add notes about how to use the system.
+### 3. Set Up Backend
+1. Navigate to backend:
+   ```cmd
+   cd backend
+   ```
+2. Create/activate virtual environment:
+   ```cmd
+   python -m venv venv
+   venv\Scripts\activate
+   ```
+3. Install dependencies:
+   ```cmd
+   pip install -r requirements.txt
+   ```
+   Content of `requirements.txt`:
+   ```plaintext
+   Flask==2.3.2
+   flask-socketio==5.3.4
+   redis==4.5.4
+   python-socketio==5.8.0
+   eventlet==0.33.3
+   dnspython==2.2.1
+   flask-cors==4.0.0
+   ```
+4. Run backend:
+   ```cmd
+   python app.py
+   ```
 
-## ⛏️ Built With <a name = "tech_stack"></a>
+### 4. Set Up Frontend
+1. Navigate to frontend:
+   ```cmd
+   cd frontend
+   ```
+2. Install dependencies:
+   ```cmd
+   npm install
+   ```
+3. Create `.env` file in `frontend/`:
+   ```plaintext
+   REACT_APP_API_URL=http://localhost:5000
+   ```
+4. Run frontend:
+   ```cmd
+   npm start
+   ```
 
-- [MongoDB](https://www.mongodb.com/) - Database
-- [Express](https://expressjs.com/) - Server Framework
-- [VueJs](https://vuejs.org/) - Web Framework
-- [NodeJs](https://nodejs.org/en/) - Server Environment
+### 5. Access App
+- Open `http://localhost:3000` in two browser tabs.
 
-## ✍️ Authors <a name = "authors"></a>
+## Usage
+1. **Join**:
+   - Tab 1: Enter `user1`, click "Join".
+   - Tab 2: Enter `user2`, click "Join".
+2. **Select Recipient**:
+   - In tab 1, see `user2` in online users list, click to select as `receiver`.
+   - In tab 2, select `user1`.
+3. **Chat**:
+   - Type a message, click "Gửi" to send to the recipient.
+4. **Video Call**:
+   - Click "Bắt đầu gọi video" to start a call.
+   - See your camera (local video) and recipient’s camera (remote video).
+   - Click "Kết thúc cuộc gọi" to end.
+5. **File Upload**:
+   - Select a file, click "Tải lên" to save to `backend/static/uploads`.
+6. **Disconnect**:
+   - Close a tab; the user is removed from the online list.
 
-- [@kylelobo](https://github.com/kylelobo) - Idea & Initial work
+## Debugging
+1. **UI Switches Early**:
+   - Ensure `App.js` uses `isJoined` state.
+2. **400 BAD REQUEST (/messages)**:
+   - Verify `receiver` is selected from online users.
+   - Check backend logs: `Fetching messages for ...`.
+3. **WebRTC InvalidStateError**:
+   - Grant camera/microphone permissions.
+   - Check console for `Local stream set`, `Remote stream received`.
+   - If remote video fails, add a TURN server in `VideoCall.js`:
+     ```jsx
+     iceServers: [
+       { urls: 'stun:stun.l.google.com:19302' },
+       { urls: 'turn:your-turn-server', username: 'your-username', credential: 'your-credential' }
+     ]
+     ```
+4. **Online Users Not Updating**:
+   - Check Redis: `HKEYS online_users` in `redis-cli`.
+   - Verify SocketIO (`Connected to server` in console).
+5. **Firewall**:
+   - Allow port 5000:
+     ```cmd
+     netsh advfirewall firewall add rule name="Allow Flask 5000" dir=in action=allow protocol=TCP localport=5000
+     ```
 
-See also the list of [contributors](https://github.com/kylelobo/The-Documentation-Compendium/contributors)
-who participated in this project.
+## Troubleshooting
+- **Console Logs**: Check browser DevTools (F12 > Console/Network).
+- **Backend Logs**: Monitor `app.py` terminal.
+- **Redis Check**:
+  ```cmd
+  cd C:\Redis
+  redis-cli
+  HKEYS online_users
+  ```
+- Report errors with console logs and behavior details.
 
-## 🎉 Acknowledgments <a name = "acknowledgments"></a>
+## Future Improvements
+- Add user authentication.
+- Implement TURN server for WebRTC.
+- Use Tailwind CSS for styling.
+- Add message encryption.
 
-- Hat tip to anyone whose code was used
-- Inspiration
-- References
+## License
+MIT License.
